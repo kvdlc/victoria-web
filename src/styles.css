@@ -1,0 +1,275 @@
+@import "tailwindcss";
+
+/* Montserrat variable, servida desde el propio sitio (sin CDN). */
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/montserrat-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
+    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@theme {
+  /* ---------------------------------------------------------------------
+   * Villa Victoria
+   * Teal de marca, azul noche y neutros de archivo.
+   * ------------------------------------------------------------------- */
+  --color-victoria-teal: #0f8b8e;
+  --color-victoria-teal-oscuro: #0a5f61;
+  --color-victoria-teal-claro: #2fb3b5;
+  --color-victoria-teal-suave: #e8f4f4;
+  --color-victoria-noche: #1b232c;
+  --color-victoria-noche-suave: #26313c;
+  --color-victoria-texto: #4c5a63;
+  --color-victoria-papel: #f4f7f6;
+  --color-victoria-linea: #dde8e6;
+  --color-wa: #25d366;
+  --color-blanco: #ffffff;
+
+  --font-display: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+
+  --animate-flotar: flotar 7s ease-in-out infinite;
+  --animate-marquee: marquee 32s linear infinite;
+
+  @keyframes flotar {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-victoria-papel font-body text-victoria-noche antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    @apply font-display;
+  }
+
+  ::selection {
+    @apply bg-victoria-teal/25;
+  }
+
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-victoria-teal) var(--color-victoria-papel);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-victoria-papel);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-victoria-teal);
+    border-radius: 8px;
+    border: 2px solid var(--color-victoria-papel);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-victoria-teal-oscuro);
+  }
+}
+
+@layer components {
+  .titulo-seccion {
+    @apply font-display text-3xl font-extrabold leading-[1.05] tracking-[-0.02em] sm:text-4xl lg:text-5xl;
+  }
+
+  .texto-balanceado {
+    text-wrap: balance;
+  }
+
+  /* Fondos con halos de marca. */
+  .victoria-fondo {
+    background-image:
+      radial-gradient(
+        900px 480px at 88% -10%,
+        color-mix(in srgb, var(--color-victoria-teal) 16%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        700px 420px at 4% 100%,
+        color-mix(in srgb, var(--color-victoria-teal) 9%, transparent),
+        transparent 70%
+      );
+  }
+
+  /* Scroll horizontal fino para el plano en móvil. */
+  .victoria-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--color-victoria-teal) 55%, transparent) transparent;
+  }
+
+  .victoria-scroll::-webkit-scrollbar {
+    height: 8px;
+  }
+
+  .victoria-scroll::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-victoria-teal) 45%, transparent);
+  }
+
+  /* Filas de la ficha histórica: hover suave. */
+  .victoria-fila:hover {
+    background: color-mix(in srgb, var(--color-victoria-teal) 5%, var(--color-blanco));
+  }
+
+  /* Sello de archivo: "Proyecto vendido · 100 %". */
+  .sello-vendido {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--color-victoria-teal) 32%, transparent);
+    background: color-mix(in srgb, var(--color-blanco) 86%, transparent);
+    padding: 0.55rem 0.95rem;
+    color: var(--color-victoria-noche);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    box-shadow:
+      0 1px 0 color-mix(in srgb, var(--color-blanco) 60%, transparent) inset,
+      0 12px 30px -18px color-mix(in srgb, var(--color-victoria-noche) 45%, transparent);
+    backdrop-filter: blur(10px);
+  }
+
+  .sello-vendido::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--color-victoria-teal);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-victoria-teal) 16%, transparent);
+  }
+
+  .sello-vendido--oscuro {
+    border-color: color-mix(in srgb, var(--color-blanco) 22%, transparent);
+    background: color-mix(in srgb, var(--color-blanco) 12%, transparent);
+    color: var(--color-blanco);
+    box-shadow: none;
+  }
+
+  /* El botón flotante se oculta mientras el menú móvil está abierto. */
+  .wa-flotante {
+    transition: opacity 0.2s ease;
+  }
+
+  .menu-movil-abierto .wa-flotante {
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  .sello-vendido--oscuro::before {
+    background: var(--color-victoria-teal-claro);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-victoria-teal-claro) 18%, transparent);
+  }
+
+  /* Cinta diagonal de archivo sobre el plano. */
+  .cinta-vendido {
+    background: linear-gradient(
+      100deg,
+      color-mix(in srgb, var(--color-victoria-teal) 92%, transparent),
+      color-mix(in srgb, var(--color-victoria-teal-oscuro) 92%, transparent)
+    );
+    box-shadow: 0 10px 30px -12px color-mix(in srgb, var(--color-victoria-noche) 65%, transparent);
+  }
+}
+
+@layer utilities {
+  .ps-overlay {
+    animation: ps-fade-in 0.2s ease-out;
+  }
+
+  .ps-content {
+    animation: ps-fade-in 0.2s ease-out, ps-zoom-in 0.25s ease-out;
+  }
+
+  .ps-collapsible[data-state="open"] {
+    animation: ps-slide-down 0.25s ease-out;
+  }
+
+  .ps-collapsible[data-state="closed"] {
+    animation: ps-slide-up 0.2s ease-out;
+  }
+
+  @keyframes ps-fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes ps-zoom-in {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes ps-slide-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+
+  @keyframes ps-slide-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
